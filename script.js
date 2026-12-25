@@ -129,8 +129,6 @@ const PRODUCTS = [
     img:"images/triplesec.svg" , desc:" Whether you're mixing up margaritas, cosmopolitans, or lemonades, this syrup adds a bright and flavorful punch to any cocktail or mocktail creation giving out citrusy zest with the perfect blend of oranges and spices.", applications:"Great for Cocktails, Mocktails, Lemonades and Spritzers" },
   { name:"Watermelon", sizeMl:1000, 
     img:"images/watermelon.svg" ,desc:"  Our Watermelon Syrup captures the light, refreshing essence of ripe watermelon. It adds a crisp, juicy taste to your drinks, making them a perfect refreshment for any occasion.", applications:"Ideal for Cocktails, Mocktails, Sodas, and Spa Water" },
-  { name:"Black Bull", sizeMl:1000, 
-    img:"images/blackbull.svg" ,desc:" Our Black Widow syrup, a unique, black-colored creation designed to deliver the energizing taste of Red Bull with zero caffeine or any cough syrup aftertaste. Our Black Widow syrup offers a safe and enjoyable beverage experience for all ages.", applications:"Ideal for Cocktails, Mocktails, Sodas, Energy Drinks" },
   { name:"Rose", sizeMl:1000, 
     img:"images/rose.svg" ,desc:" Our Rose Syrup captures the delicate essence of fresh roses. Each batch is crafted with care to add a romantic touch to your drinks, imparting a subtle sweetness and enchanting aroma.", applications:"Ideal for Mocktails, Cocktails, Desserts, and Tea Flavoring." },
   { name:"Cucumber", sizeMl:1000,
