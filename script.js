@@ -17,14 +17,11 @@ function normalizeUseCases(appsText) {
     .filter(Boolean);
 }
 
-// ===== Scroll Hero Parallax =====
 (function initScrollHero(){
   const hero = document.querySelector(".scrollHero");
   const sticky = document.querySelector(".scrollHero__sticky");
   const text = document.getElementById("heroText");
   const media = document.querySelector(".scrollHero__media");
-
-  
 
   if (!hero || !sticky || !text || !media) return;
 
@@ -38,20 +35,16 @@ function normalizeUseCases(appsText) {
     const rect = hero.getBoundingClientRect();
     const viewportH = window.innerHeight;
 
-    // progress: 0 when hero top hits viewport top, 1 when hero scroll is done
     const totalScroll = hero.offsetHeight - viewportH;
     const scrolled = clamp(-rect.top, 0, totalScroll);
     const p = totalScroll === 0 ? 0 : scrolled / totalScroll;
 
-    // TEXT moves faster upward (parallax)
-    // Increase 120 -> stronger effect
-    const textY = - (p * 140);                // moves up
+    const textY = - (p * 140);
     const textOpacity = clamp(1 - p * 1.2, 0, 1);
 
     text.style.transform = `translateY(${textY}px)`;
     text.style.opacity = String(textOpacity);
 
-    // MEDIA slight zoom + tiny upward movement for elegance
     const mediaScale = 1.02 + p * 0.06;
     const mediaY = -(p * 12);
     media.style.transform = `translateY(${mediaY}px) scale(${mediaScale})`;
@@ -69,7 +62,6 @@ function normalizeUseCases(appsText) {
   window.addEventListener("resize", () => { update(); }, { passive: true });
 })();
 
-
 function categorize(appsText) {
   const a = (appsText || "").toLowerCase();
   if (a.includes("mocktails")) return "mocktail"
@@ -85,7 +77,6 @@ function labelForCategory(cat) {
   }[cat] || "Flavour");
 }
 
-// ===== Products (same dataset you already approved) =====
 const PRODUCTS = [
   { name:"Mojito Mint", sizeMl:1000,
     img:"images/mojitomint.svg", desc:"  Our Mojito Mint Syrup captures the invigorating freshness of mint leaves, perfect for creating the classic mojito flavor. It delivers a cool, crisp taste, enhancing your drinks with a burst of minty freshness", applications:"Great for Cocktails, Mocktails, Lemonades, Iced Teas" },
@@ -148,27 +139,27 @@ const PRODUCTS = [
   { name:"Red Velvet", sizeMl:1000,  
     img:"images/redvelvet.svg" ,desc:" Our Red Velvet Syrup captures the smooth, indulgent essence of red velvet. It adds a rich, creamy taste to your drinks, making them ideal for indulgent beverage creations.", applications:"Ideal for Milkshakes, Desserts, Cocktails" },
   { name:"Bar Lemonade", sizeMl:1000,
-    img:"images/barlemonade.svg", desc:"A bright, zesty lemonade flavor made for the bar. Add soda or chilled water for a quick, refreshing lemonade, or use it as a mixer." },
+    img:"images/barlemonade.svg", desc:"A bright, zesty lemonade flavor made for the bar. Add soda or chilled water for a quick, refreshing lemonade, or use it as a mixer.", applications:"Great for Mocktails, Cocktails, Lemonades and Sodas" },
   { name:"Cranberry", sizeMl:1000,
-    img:"images/cranberry.svg", desc:"A tart, ruby-red cranberry flavor with a clean, fruity finish. Mix with soda, juice or sparkling water for a festive, refreshing drink." },
+    img:"images/cranberry.svg", desc:"A tart, ruby-red cranberry flavor with a clean, fruity finish. Mix with soda, juice or sparkling water for a festive, refreshing drink.", applications:"Ideal for Mocktails, Cocktails, Sodas and Spritzers" },
   { name:"Green Mint", sizeMl:1000,
-    img:"images/greenmint.svg", desc:"A cool, fresh green mint flavor. Stir into soda, lemonade or iced tea for a refreshing minty finish." },
+    img:"images/greenmint.svg", desc:"A cool, fresh green mint flavor. Stir into soda, lemonade or iced tea for a refreshing minty finish.", applications:"Great for Mocktails, Lemonades, Sodas and Iced Teas" },
   { name:"Jamun", sizeMl:1000,
-    img:"images/jamun.svg", desc:"A deep, tangy-sweet jamun (Indian blackberry) flavor with a rich purple color. A traditional taste for sodas, coolers and mocktails." },
+    img:"images/jamun.svg", desc:"A deep, tangy-sweet jamun (Indian blackberry) flavor with a rich purple color. A traditional taste for sodas, coolers and mocktails.", applications:"Ideal for Mocktails, Sodas and Coolers" },
   { name:"Mango", sizeMl:1000,
-    img:"images/mango.svg", desc:"A sweet, rich mango flavor with the aroma of ripe summer mangoes. Stir into chilled water, soda or milk for a tropical, refreshing drink." },
+    img:"images/mango.svg", desc:"A sweet, rich mango flavor with the aroma of ripe summer mangoes. Stir into chilled water, soda or milk for a tropical, refreshing drink.", applications:"Great for Mocktails, Milkshakes, Sodas and Desserts" },
   { name:"Nimboo Shikanji", sizeMl:1000,
-    img:"images/nimbooshikanji.svg", desc:"A tangy lemon syrup in the style of the classic Indian shikanji. Add chilled water or soda for a refreshing summer cooler." },
+    img:"images/nimbooshikanji.svg", desc:"A tangy lemon syrup in the style of the classic Indian shikanji. Add chilled water or soda for a refreshing summer cooler.", applications:"Perfect for Mocktails, Lemonades, Sodas and Coolers" },
   { name:"Paan", sizeMl:1000,
-    img:"images/paan.svg", desc:"A fresh, aromatic syrup inspired by the classic Indian paan. Cool, sweet and lightly floral, it brings a traditional twist to modern drinks." },
+    img:"images/paan.svg", desc:"A fresh, aromatic syrup inspired by the classic Indian paan. Cool, sweet and lightly floral, it brings a traditional twist to modern drinks.", applications:"Ideal for Mocktails, Milkshakes, Sodas and Desserts" },
   { name:"Peach", sizeMl:1000,
-    img:"images/peach.svg", desc:"A sweet, juicy peach flavor. Mix into iced tea, soda or mocktails for a smooth, fruity twist." },
+    img:"images/peach.svg", desc:"A sweet, juicy peach flavor. Mix into iced tea, soda or mocktails for a smooth, fruity twist.", applications:"Great for Mocktails, Cocktails, Iced Teas and Sodas" },
   { name:"Peach Tea", sizeMl:1000,
-    img:"images/peachtea.svg", desc:"A smooth blend of black tea and juicy peach. Add chilled water and ice for an easy, refreshing iced tea." },
+    img:"images/peachtea.svg", desc:"A smooth blend of black tea and juicy peach. Add chilled water and ice for an easy, refreshing iced tea.", applications:"Perfect for Iced Teas, Mocktails and Sodas" },
   { name:"Raspberry", sizeMl:1000,
-    img:"images/raspberry.svg", desc:"A sweet-tart raspberry flavor with a rich berry aroma. Stir into soda, lemonade or iced tea for a vibrant, fruity drink." },
+    img:"images/raspberry.svg", desc:"A sweet-tart raspberry flavor with a rich berry aroma. Stir into soda, lemonade or iced tea for a vibrant, fruity drink.", applications:"Ideal for Mocktails, Cocktails, Lemonades and Iced Teas" },
   { name:"Tiramisu", sizeMl:1000,
-    img:"images/tiramisu.svg", desc:"A rich, creamy dessert flavor inspired by classic tiramisu, with notes of coffee and cocoa. Perfect for café-style drinks and sweet treats." },
+    img:"images/tiramisu.svg", desc:"A rich, creamy dessert flavor inspired by classic tiramisu, with notes of coffee and cocoa. Perfect for café-style drinks and sweet treats.", applications:"Ideal for Coffee, Milkshakes and Desserts" },
 ].map(p => ({
   ...p,
   useCases: normalizeUseCases(p.applications),
@@ -176,8 +167,7 @@ const PRODUCTS = [
 }));
 
 const ADDITIONAL_FLAVOURS = [
-  "Kiwi","Cold Coffee","Raspberry","Grapes","Malt-Energy Drink","French Vanilla","Red Velvet",
-  "Guava Masala","Rose Kulfi"
+  "Cold Coffee","Grapes","Malt-Energy Drink","Guava Masala","Rose Kulfi"
 ];
 
 const grids = {
@@ -240,7 +230,6 @@ function productCard(p) {
   `;
 }
 
-
 function clearGrids() {
   Object.values(grids).forEach(g => g && (g.innerHTML = ""));
 }
@@ -276,7 +265,6 @@ function renderAdditionalFlavours() {
   moreFlavoursEl.innerHTML = ADDITIONAL_FLAVOURS.map(f => `<li>${escapeHtml(f)}</li>`).join("");
 }
 
-// ===== Modal =====
 function openModal(p) {
   activeProduct = p;
 
@@ -286,7 +274,6 @@ function openModal(p) {
   modalApps.textContent = p.applications;
   modalCat.textContent = labelForCategory(p.category);
 
-  // ✅ Set image in modal (with fallback)
   const modalImg = document.querySelector(".modal__img");
 
   if (p.img) {
@@ -310,7 +297,6 @@ function closeModal() {
   activeProduct = null;
 }
 
-// ===== Cart (Inquiry drawer) =====
 function updateCartCount() {
   let count = 0;
   for (const qty of cart.values()) count += qty;
@@ -365,7 +351,6 @@ function closeDrawer() {
   drawer.setAttribute("aria-hidden", "true");
 }
 
-// ===== Events =====
 document.addEventListener("click", (e) => {
   const detailsBtn = e.target.closest("[data-action='details']");
   const addBtn = e.target.closest("[data-action='add']");
@@ -426,10 +411,7 @@ addToCartBtn.addEventListener("click", () => {
   closeModal();
 });
 
-// Init
 yearEl.textContent = String(new Date().getFullYear());
 renderAll();
 renderAdditionalFlavours();
 updateCartCount();
-
-
