@@ -88,7 +88,7 @@ function labelForCategory(cat) {
 // ===== Products (same dataset you already approved) =====
 const PRODUCTS = [
   { name:"Mojito Mint", sizeMl:1000,
-    img:"images/mojitomint.png", desc:"  Our Mojito Mint Syrup captures the invigorating freshness of mint leaves, perfect for creating the classic mojito flavor. It delivers a cool, crisp taste, enhancing your drinks with a burst of minty freshness", applications:"Great for Cocktails, Mocktails, Lemonades, Iced Teas" },
+    img:"images/mojitomint.svg", desc:"  Our Mojito Mint Syrup captures the invigorating freshness of mint leaves, perfect for creating the classic mojito flavor. It delivers a cool, crisp taste, enhancing your drinks with a burst of minty freshness", applications:"Great for Cocktails, Mocktails, Lemonades, Iced Teas" },
   { name:"Blue Curacao", sizeMl:1000,
     img:"images/bluecuracao.svg",desc:" Our Blue Curaçao Syrup brings the vibrant, citrusy flavor of tropical blue curaçao to your drinks. It offers a burst of tangy sweetness, adding a bright and exotic twist to any beverage.", applications:"Ideal for Cocktails, Mocktails, Sodas, Desserts" },
   { name:"India Masala", sizeMl:1000,
@@ -129,8 +129,8 @@ const PRODUCTS = [
     img:"images/triplesec.svg" , desc:" Whether you're mixing up margaritas, cosmopolitans, or lemonades, this syrup adds a bright and flavorful punch to any cocktail or mocktail creation giving out citrusy zest with the perfect blend of oranges and spices.", applications:"Great for Cocktails, Mocktails, Lemonades and Spritzers" },
   { name:"Watermelon", sizeMl:1000, 
     img:"images/watermelon.svg" ,desc:"  Our Watermelon Syrup captures the light, refreshing essence of ripe watermelon. It adds a crisp, juicy taste to your drinks, making them a perfect refreshment for any occasion.", applications:"Ideal for Cocktails, Mocktails, Sodas, and Spa Water" },
-  { name:"Black Widow", sizeMl:1000, 
-    img:"images/blackwidow.svg" ,desc:" Our Black Widow syrup, a unique, black-colored creation designed to deliver the energizing taste of Red Bull with zero caffeine or any cough syrup aftertaste. Our Black Widow syrup offers a safe and enjoyable beverage experience for all ages.", applications:"Ideal for Cocktails, Mocktails, Sodas, Energy Drinks" },
+  { name:"Black Bull", sizeMl:1000, 
+    img:"images/blackbull.svg" ,desc:" Our Black Widow syrup, a unique, black-colored creation designed to deliver the energizing taste of Red Bull with zero caffeine or any cough syrup aftertaste. Our Black Widow syrup offers a safe and enjoyable beverage experience for all ages.", applications:"Ideal for Cocktails, Mocktails, Sodas, Energy Drinks" },
   { name:"Rose", sizeMl:1000, 
     img:"images/rose.svg" ,desc:" Our Rose Syrup captures the delicate essence of fresh roses. Each batch is crafted with care to add a romantic touch to your drinks, imparting a subtle sweetness and enchanting aroma.", applications:"Ideal for Mocktails, Cocktails, Desserts, and Tea Flavoring." },
   { name:"Cucumber", sizeMl:1000,
@@ -149,6 +149,28 @@ const PRODUCTS = [
     img:"images/rose.svg" ,desc:" Our Rose Syrup captures the delicate essence of fresh roses. Each batch is crafted with care to add a romantic touch to your drinks, imparting a subtle sweetness and enchanting aroma.", applications:"Ideal for Milkshakes, Desserts, and Tea Flavoring." },
   { name:"Red Velvet", sizeMl:1000,  
     img:"images/redvelvet.svg" ,desc:" Our Red Velvet Syrup captures the smooth, indulgent essence of red velvet. It adds a rich, creamy taste to your drinks, making them ideal for indulgent beverage creations.", applications:"Ideal for Milkshakes, Desserts, Cocktails" },
+  { name:"Bar Lemonade", sizeMl:1000,
+    img:"images/barlemonade.svg", desc:"A bright, zesty lemonade flavor made for the bar. Add soda or chilled water for a quick, refreshing lemonade, or use it as a mixer." },
+  { name:"Cranberry", sizeMl:1000,
+    img:"images/cranberry.svg", desc:"A tart, ruby-red cranberry flavor with a clean, fruity finish. Mix with soda, juice or sparkling water for a festive, refreshing drink." },
+  { name:"Green Mint", sizeMl:1000,
+    img:"images/greenmint.svg", desc:"A cool, fresh green mint flavor. Stir into soda, lemonade or iced tea for a refreshing minty finish." },
+  { name:"Jamun", sizeMl:1000,
+    img:"images/jamun.svg", desc:"A deep, tangy-sweet jamun (Indian blackberry) flavor with a rich purple color. A traditional taste for sodas, coolers and mocktails." },
+  { name:"Mango", sizeMl:1000,
+    img:"images/mango.svg", desc:"A sweet, rich mango flavor with the aroma of ripe summer mangoes. Stir into chilled water, soda or milk for a tropical, refreshing drink." },
+  { name:"Nimboo Shikanji", sizeMl:1000,
+    img:"images/nimbooshikanji.svg", desc:"A tangy lemon syrup in the style of the classic Indian shikanji. Add chilled water or soda for a refreshing summer cooler." },
+  { name:"Paan", sizeMl:1000,
+    img:"images/paan.svg", desc:"A fresh, aromatic syrup inspired by the classic Indian paan. Cool, sweet and lightly floral, it brings a traditional twist to modern drinks." },
+  { name:"Peach", sizeMl:1000,
+    img:"images/peach.svg", desc:"A sweet, juicy peach flavor. Mix into iced tea, soda or mocktails for a smooth, fruity twist." },
+  { name:"Peach Tea", sizeMl:1000,
+    img:"images/peachtea.svg", desc:"A smooth blend of black tea and juicy peach. Add chilled water and ice for an easy, refreshing iced tea." },
+  { name:"Raspberry", sizeMl:1000,
+    img:"images/raspberry.svg", desc:"A sweet-tart raspberry flavor with a rich berry aroma. Stir into soda, lemonade or iced tea for a vibrant, fruity drink." },
+  { name:"Tiramisu", sizeMl:1000,
+    img:"images/tiramisu.svg", desc:"A rich, creamy dessert flavor inspired by classic tiramisu, with notes of coffee and cocoa. Perfect for café-style drinks and sweet treats." },
 ].map(p => ({
   ...p,
   useCases: normalizeUseCases(p.applications),
@@ -156,9 +178,8 @@ const PRODUCTS = [
 }));
 
 const ADDITIONAL_FLAVOURS = [
-  "Peach Tea","Kiwi","Cold Coffee","Raspberry","Paan","Grapes","Green Mint","Malt",
-  "Energy Drink","French Vanilla","Tiramisu","Red Velvet","Nimbu Shikanji",
-  "Guava Masala","Bar Lemonade","Rose Kulfi"
+  "Kiwi","Cold Coffee","Raspberry","Grapes","Malt-Energy Drink","French Vanilla","Red Velvet",
+  "Guava Masala","Rose Kulfi"
 ];
 
 const grids = {
